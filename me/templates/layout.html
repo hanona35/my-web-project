@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>Me</h1>
+        {% if session.user_id %}
+        <div class="mood-emojis">
+            <span onclick="setMood('😊')">😊</span>
+            <span onclick="setMood('😐')">😐</span>
+            <span onclick="setMood('😢')">😢</span>
+            <span onclick="setMood('😡')">😡</span>
+            <span onclick="setMood('😴')">😴</span>
+        </div>
+        <div>
+            <a href="/logout" style="color: white; font-weight: bold; text-decoration: none;">Logout</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        {% block main %}{% endblock %}
+    </div>
+
+    <script>
+    function setMood(emoji) {
+        fetch('/set_mood', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ emoji: emoji }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.percentage !== undefined) {
+                alert(`Mood registered! ${emoji}\nThis week you felt this way ${data.percentage}% of the time.`);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+    </script>
+</body>
+</html>

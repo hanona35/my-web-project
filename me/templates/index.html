@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="card">
+
+    <h2 style="color: #333; margin-bottom: 20px;">To-Do List</h2>
+
+    <!-- رسالة التهنئة الحماسية تظهر لو كل المهام خلصت بنجاح -->
+    {% if all_done %}
+        <div style="background: #d4edda; color: #155724; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 25px; border: 1px solid #c3e6cb; font-size: 18px; font-weight: bold; animation: pulse 1.5s infinite;">
+            🎉 Amazing Job! You completed all your tasks for today! Keep it up! 🚀🌟
+        </div>
+        <style>
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+                100% { transform: scale(1); }
+            }
+        </style>
+    {% endif %}
+
+    <!-- Add Todo Form -->
+    <form action="/add_todo" method="post" style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <input type="text" name="task" placeholder="Write a new task here..." class="form-control" style="margin: 0; flex-grow: 1;" required>
+        <button type="submit" class="btn">Add</button>
+    </form>
+
+    <!-- Todos Display -->
+    <ul style="list-style: none; padding: 0;">
+        {% for todo in todos %}
+            <li style="background: #f8f9fa; padding: 12px 20px; border-radius: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border-left: 5px solid {% if todo.is_done %}#28a745{% else %}#6200ee{% endif %};">
+
+                <!-- لو المهمة خلصت، بيشطب على الكلام ويخليه رمادي -->
+                <span style="{% if todo.is_done %}text-decoration: line-through; color: #aaa;{% endif %} font-size: 16px;">
+                    {{ todo.task }}
+                </span>
+
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <!-- زرار التم (Checkmark) -->
+                    <a href="/toggle_todo/{{ todo.id }}" style="color: {% if todo.is_done %}#28a745{% else %}#ccc{% endif %}; font-weight: bold; font-size: 20px; text-decoration: none; transition: color 0.2s;">
+                        {% if todo.is_done %}✔{% else %}○{% endif %}
+                    </a>
+
+                    <!-- Delete single todo -->
+                    <a href="/delete_todo/{{ todo.id }}" style="color: #ff3333; font-weight: bold; font-size: 18px; text-decoration: none;">✕</a>
+                </div>
+            </li>
+        {% else %}
+            <p style="color: #777; text-align: center;">No tasks for today. Start by adding one!</p>
+        {% endfor %}
+    </ul>
+
+    <!-- Delete All Button -->
+    {% if has_todos %}
+        <div style="text-align: right; margin-top: 15px;">
+            <a href="/delete_all_todos" class="btn btn-danger">Delete All</a>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- Notebook Redirect Section -->
+<div style="margin-top: 40px; background: #e0d4f7; padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h3 style="margin: 0; color: #4a00b0;">Notebook</h3>
+        <p style="margin: 5px 0 0 0; color: #6200ee;">Write your thoughts and daily notes, saved with date and time.</p>
+    </div>
+    <a href="/notebook" class="btn">Open Notebook</a>
+</div>
+{% endblock %}

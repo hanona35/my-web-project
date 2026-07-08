@@ -1,0 +1,91 @@
+/* التنسيق العام */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9fa; /* لون الخلفية رمادي فاتح جداً */
+}
+
+/* الـ Navbar الموف العريضة */
+.navbar {
+    background-color: #6200ee !important;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+/* الإيموجيز في مكانها المظبوط */
+.mood-emojis {
+    display: flex;
+    gap: 15px;
+}
+
+.mood-emojis span {
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.mood-emojis span:hover {
+    transform: scale(1.3);
+}
+
+/* الحاوية الرئيسية للكروت */
+.container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+/* كروت الـ To-Do والـ Notebook البيضاء */
+.card {
+    background: white !important;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 20px;
+    border: 1px solid #eee;
+}
+
+/* الأزرار الموف */
+.btn {
+    background-color: #6200ee !important;
+    color: white !important;
+    border: none;
+    padding: 10px 22px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #4b00b8 !important;
+}
+
+.btn-danger {
+    background-color: #ff3333 !important;
+}
+
+/* خانات الإدخال والكتابة المحسنة */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}

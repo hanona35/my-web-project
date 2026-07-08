@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-top: 20px;">
+
+    <h2 style="color: #333; margin-bottom: 20px;">My Notebook</h2>
+
+    <form action="/notebook" method="post" onsubmit="setClientDateTime()">
+        <input type="text" name="title" placeholder="Note Title" class="form-control" required>
+
+        <input type="hidden" name="date" id="client-date">
+        <input type="hidden" name="time" id="client-time">
+
+        <textarea name="content" placeholder="Write your thoughts here..." class="form-control" style="height: 150px; font-family: inherit; resize: vertical;" required></textarea>
+
+        <div style="text-align: right; margin-top: 15px;">
+            <button type="submit" class="btn" style="background-color: #28a745; font-size: 18px; padding: 10px 30px;"> Save Note</button>
+        </div>
+    </form>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eee;">
+
+    <h3 style="color: #555; margin-bottom: 20px;">Saved Notes</h3>
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        {% for note in notes %}
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 5px solid #28a745; position: relative;">
+
+                <a href="/delete_note/{{ note.id }}" style="position: absolute; top: 15px; right: 20px; color: #ff3333; font-weight: bold; font-size: 18px; text-decoration: none;">✕</a>
+
+                <div style="display: flex; justify-content: space-between; color: #777; font-size: 13px; margin-bottom: 10px; max-width: 90%;">
+                    <span>📅 {{ note.date }}</span>
+                    <span>🕒 {{ note.time }}</span>
+                </div>
+                <h4 style="margin: 0 0 10px 0; color: #333; max-width: 90%;">{{ note.title }}</h4>
+                <p style="margin: 0; color: #555; white-space: pre-wrap;">{{ note.content }}</p>
+            </div>
+        {% else %}
+            <p style="color: #777; text-align: center;">No notes saved yet.</p>
+        {% endfor %}
+    </div>
+
+    {% if notes %}
+        <div style="text-align: right; margin-top: 25px;">
+            <a href="/delete_all_notes" class="btn" style="background-color: #ff3333; text-decoration: none; display: inline-block;">Delete All Notes</a>
+        </div>
+    {% endif %}
+
+</div>
+
+<script>
+    function setClientDateTime() {
+        const now = new Date();
+
+        // جلب التاريخ بصيغة YYYY-MM-DD حسب جهاز المستخدم
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        document.getElementById('client-date').value = `${year}-${month}-${day}`;
+
+        // جلب الوقت بصيغة HH:MM AM/PM حسب جهاز المستخدم
+        let hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12; // الساعة 0 نخليها 12
+        const strTime = String(hours).padStart(2, '0') + ':' + minutes + ' ' + ampm;
+
+        document.getElementById('client-time').value = strTime;
+    }
+</script>
+{% endblock %}

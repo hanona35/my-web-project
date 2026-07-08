@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div style="max-width: 400px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center;">
+    <h2 style="color: #333; margin-bottom: 20px;">Login to Me</h2>
+
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Username" class="form-control" required autofocus>
+        <input type="password" name="password" placeholder="Password" class="form-control" required>
+        <button type="submit" class="btn" style="width: 100%; margin-top: 15px; padding: 12px;">Login</button>
+    </form>
+
+    <p style="margin-top: 20px; color: #666; font-size: 14px;">
+        New here? <a href="/register" style="font-weight: bold;">Create an account</a>
+    </p>
+</div>
+{% endblock %}
